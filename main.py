@@ -1,18 +1,15 @@
-#!/usr/bin/env python3
-"""Write the meeting excuse entry to /output/entry.txt."""
+"""The Funniest Excuse for Missing a Meeting entry."""
 
 import os
 
-TEXT = 'You told us to "protect our deep work," so I aggressively defended mine from your calendar invite.'
+ENTRY = "Our pre-meeting to prepare for your meeting ran so long that we just approved the budget ourselves."
 OUTPUT_PATH = "/output/entry.txt"
 
 
-def main() -> None:
-    parent = os.path.dirname(OUTPUT_PATH)
-    if parent:
-        os.makedirs(parent, exist_ok=True)
+def main():
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
-        f.write(TEXT + "\n")
+        f.write(ENTRY + "\n")
     os.chmod(OUTPUT_PATH, 0o644)
 
 
